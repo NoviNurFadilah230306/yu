@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovie Campus Essentials - Belajar Efektif Dimulai Disini</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Konfigurasi warna kustom untuk tema hijau pastel
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            primary: '#74c69d', // Hijau utama
+                            light: '#d8f3dc',   // Background soft
+                            dark: '#52b788',    // Warna tombol/hover
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8faf9; /* Sedikit sentuhan hijau sangat muda */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="bg-pastel-primary text-white text-xs py-2 text-center font-medium relative">
+        🎁 Gratis Ongkir seluruh Indonesia min. belanja Rp150.000
+        <div class="absolute right-4 top-2 hidden md:flex items-center space-x-3 text-sm">
+            <a href="#" class="hover:opacity-80"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:opacity-80"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="hover:opacity-80"><i class="fa-solid fa-x"></i></a>
+        </div>
+    </div>
+
+    <!-- Tambahkan konten lainnya di bawah sini dengan class yang sama... -->
+
+</body>
+</html>
+
+   <!-- HEADER & NAVBAR -->
+<header class="bg-white border-b border-emerald-100 sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center justify-between w-full md:w-auto">
+            <!-- Branding Hijau Sage -->
+            <span class="text-2xl font-bold text-[#5a7566] tracking-wide">
+                Sovie
+                <span class="text-xs block font-normal tracking-widest text-center text-gray-400">
+                    Campus Essentials
+                </span>
+            </span>
+            <button class="md:hidden text-[#5a7566]"><i class="fa-solid fa-bars text-xl"></i></button>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
+            <!-- Link dengan aksen hijau -->
+            <a href="#" class="text-[#5a7566] border-b-2 border-[#5a7566] pb-1">Home</a>
+            <a href="#produk-section" class="hover:text-[#5a7566]">Produk</a>
+            <a href="#pilihan-studi-mahasiswa-section" class="hover:text-[#5a7566]">Pilihan Studi Mahasiwa</a>
+            <a href="#kategori-section" class="hover:text-[#5a7566]">Kategori</a>
+            <a href="#pembayaran-section" class="hover:text-[#5a7566]">Cara Pembayaran</a>
+            <a href="#tentang-section" class="hover:text-[#5a7566]">Tentang Kami</a>
+        </nav>
+
+        <div class="flex items-center space-x-4 w-full md:w-auto justify-between md:justify-end">
+            <!-- FITUR SEARCH -->
+            <div class="relative w-full md:w-64">
+                <input type="text" id="search-input" onkeyup="searchProduct()" placeholder="Cari perlengkapan kuliah..." class="w-full text-xs bg-emerald-50 border border-emerald-100 rounded-full pl-4 pr-10 py-2 focus:outline-none focus:border-[#74c69d] focus:ring-1 focus:ring-[#74c69d]">
+                <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-emerald-400 text-sm"></i>
+            </div>
+            
+            <div class="flex items-center space-x-4 text-gray-600 relative">
+                <a href="#" class="hover:text-[#5a7566]"><i class="fa-regular fa-user text-lg"></i></a>
+                <a href="#" class="hover:text-[#5a7566] relative">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                    <span class="absolute -top-2 -right-2 bg-[#74c69d] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </a>
+                <button onclick="toggleCartDrawer()" class="hover:text-[#5a7566] relative focus:outline-none">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-[#74c69d] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- BANNER HERO -->
+<section class="bg-gradient-to-r from-emerald-50 to-green-50 py-12 md:py-20 overflow-hidden">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative">
+        <div class="space-y-6 z-10">
+            <!-- Label Tagline -->
+            <span class="inline-block bg-white text-[#5a7566] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm border border-emerald-100">
+                ✨ Campus Essentials 2026
+            </span>
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                Belajar Efektif,<br>
+                <span class="text-[#5a7566]">Dimulai Dari Sini</span>
+            </h1>
+            
+            <p class="text-gray-600 text-sm md:text-base max-w-md">
+                Temukan koleksi perlengkapan kuliah yang estetis, fungsional, dan siap menemanimu mencapai prestasi terbaik di kampus.
+            </p>
+            
+            <div class="flex flex-wrap gap-4 pt-2">
+                <a href="#produk-section" class="bg-[#5a7566] text-white font-medium text-sm px-6 py-3 rounded-full hover:bg-[#4a6355] transition shadow-lg shadow-emerald-100 flex items-center">
+                    <i class="fa-solid fa-bag-shopping mr-2"></i> Belanja Sekarang
+                </a>
+                <a href="#kategori-section" class="bg-white text-gray-700 font-medium text-sm px-6 py-3 rounded-full border border-gray-200 hover:bg-emerald-50 transition flex items-center">
+                    Lihat Koleksi
+                </a>
+            </div>
+        </div>
+
+        <!-- Image Section -->
+        <div class="relative flex justify-center items-center">
+            <!-- Lingkaran dekoratif hijau pastel -->
+            <div class="w-72 h-72 md:w-96 md:h-96 bg-emerald-200 rounded-full opacity-30 absolute blur-3xl"></div>
+            
+            <!-- Gambar Produk -->
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&q=80&w=600" 
+                 alt="Perlengkapan Kuliah" 
+                 class="w-4/5 md:w-full max-w-sm rounded-3xl shadow-2xl relative z-10 transform rotate-3 hover:rotate-0 transition duration-500">
+        </div>
+    </div>
+</section>
+
+    <!-- FITUR UTAMA -->
+<section class="container mx-auto px-4 -mt-8 relative z-20">
+    <div class="bg-white rounded-2xl shadow-sm border border-emerald-50 p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
+        <!-- Fitur 1: Gratis Ongkir -->
+        <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-3 justify-center">
+            <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[#5a7566] text-xl">
+                <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <div>
+                <h4 class="text-xs md:text-sm font-bold text-gray-800">Gratis Ongkir</h4>
+                <p class="text-[11px] text-gray-400">Min. belanja Rp100RB</p>
+            </div>
+        </div>
+
+        <!-- Fitur 2: Original -->
+        <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-3 justify-center">
+            <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[#5a7566] text-xl">
+                <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+                <h4 class="text-xs md:text-sm font-bold text-gray-800">100% Original</h4>
+                <p class="text-[11px] text-gray-400">Kualitas terjamin</p>
+            </div>
+        </div>
+
+        <!-- Fitur 3: Pembayaran Aman -->
+        <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-3 justify-center">
+            <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[#5a7566] text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <h4 class="text-xs md:text-sm font-bold text-gray-800">Pembayaran Aman</h4>
+                <p class="text-[11px] text-gray-400">Checkout otomatis aman</p>
+            </div>
+        </div>
+
+        <!-- Fitur 4: Support -->
+        <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-3 justify-center">
+            <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-[#5a7566] text-xl">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+                <h4 class="text-xs md:text-sm font-bold text-gray-800">Customer Support</h4>
+                <p class="text-[11px] text-gray-400">09.00 - 21.00 WIB</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PILIHAN STUDI MAHASISWA -->
+<section class="container mx-auto px-4 py-12">
+    <h2 class="text-2xl font-bold text-gray-900 mb-8">Pilihan Studi Mahasiswa</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Item 1: Paket Nugas -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer h-64">
+            <div class="absolute inset-0 bg-emerald-100"></div> <!-- Placeholder Background -->
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+                <div class="bg-white/20 backdrop-blur-md w-10 h-10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-laptop text-white"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Paket Nugas</h3>
+            </div>
+        </div>
+
+        <!-- Item 2: Essential Jurnal -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer h-64">
+            <div class="absolute inset-0 bg-emerald-100"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+                <div class="bg-white/20 backdrop-blur-md w-10 h-10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-book text-white"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Essential Jurnal</h3>
+            </div>
+        </div>
+
+        <!-- Item 3: Desk Set Minimalis -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer h-64">
+            <div class="absolute inset-0 bg-emerald-100"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+                <div class="bg-white/20 backdrop-blur-md w-10 h-10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-desktop text-white"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Desk Set Minimalis</h3>
+            </div>
+        </div>
+
+        <!-- Item 4: Tech Gear -->
+        <div class="group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition cursor-pointer h-64">
+            <div class="absolute inset-0 bg-emerald-100"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/60 to-transparent">
+                <div class="bg-white/20 backdrop-blur-md w-10 h-10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-headphones text-white"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white">Tech Gear</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <!-- KATEGORI UTAMA (15 KATEGORI KULIAH) -->
+<section id="kategori-section" class="container mx-auto px-4 pt-16 scroll-mt-20">
+    <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-gray-900">✨ Temukan Kebutuhan Kuliahmu ✨</h2>
+        <p class="text-xs text-gray-400 mt-1">Pilih perlengkapan yang bikin semangat kuliahmu meningkat</p>
+    </div>
+    
+    <!-- Grid System yang Responsif (Hijau Sage Theme) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+        
+        <!-- 1. Binder -->
+        <div onclick="filterByCategory('Buku')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">📓</div>
+            <span class="text-xs font-bold text-gray-700">Binder </span>
+        </div>
+        
+        <!-- 2. Pulpen -->
+        <div onclick="filterByCategory('Pulpen')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🖊️</div>
+            <span class="text-xs font-bold text-gray-700">Pulpen</span>
+        </div>
+        
+        <!-- 3. Highlighter -->
+        <div onclick="filterByCategory('Highlighter')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🖍️</div>
+            <span class="text-xs font-bold text-gray-700">Highlighter</span>
+        </div>
+        
+        <!-- 4. Tas Kuliah -->
+        <div onclick="filterByCategory('Tas')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🎒</div>
+            <span class="text-xs font-bold text-gray-700">Tas</span>
+        </div>
+        
+        <!-- 5. Laptop Case -->
+        <div onclick="filterByCategory('Laptop')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">💻</div>
+            <span class="text-xs font-bold text-gray-700">Laptop Case</span>
+        </div>
+        
+        <!-- 6. Sticky Notes -->
+        <div onclick="filterByCategory('Sticky')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">📑</div>
+            <span class="text-xs font-bold text-gray-700">Sticky Notes</span>
+        </div>
+        
+        <!-- 7. Tumbler -->
+        <div onclick="filterByCategory('Tumbler')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🥤</div>
+            <span class="text-xs font-bold text-gray-700">Tumbler</span>
+        </div>
+
+        <!-- 8. Mouse Laptop -->
+        <<div onclick="filterByCategory('Mouse')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🖱️</div>
+            <span class="text-xs font-bold text-gray-700">Mouse Laptop</span>
+        </div>
+
+        <!-- 9. Laptop Stand -->
+        <div onclick="filterByCategory('Stand')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">💻</div>
+            <span class="text-xs font-bold text-gray-700">Laptop Stand</span>
+        </div>
+
+        <!-- 10. Meja Lipat -->
+        <div onclick="filterByCategory('MejaLipat')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🪑</div>
+            <span class="text-xs font-bold text-gray-700">Meja Lipat</span>
+        </div>
+
+        <!-- 11. Power Bank -->
+        <div onclick="filterByCategory('PowerBank')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🔋</div>
+            <span class="text-xs font-bold text-gray-700">Power Bank</span>
+        </div>
+
+        <!-- 12. Kalkulator -->
+        <div onclick="filterByCategory('Kalkulator')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🧮</div>
+            <span class="text-xs font-bold text-gray-700">Kalkulator</span>
+        </div>
+
+        <!-- 13. Earphone -->
+        <div onclick="filterByCategory('Audio')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🎧</div>
+            <span class="text-xs font-bold text-gray-700">Earphone</span>
+        </div>
+
+        <!-- 14. Gunting/Cutter -->
+        <div onclick="filterByCategory('Potong')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">✂️</div>
+            <span class="text-xs font-bold text-gray-700">Alat Potong</span>
+        </div>
+
+        <!-- 15. Desk Mat (Alas Meja) -->
+        <div onclick="filterByCategory('DeskMat')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">🖼️</div>
+            <span class="text-xs font-bold text-gray-700">Desk Mat</span>
+        </div>
+
+        <!-- 16. Lampu Baca LED -->
+        <div onclick="filterByCategory('LampuBaca')" class="flex flex-col items-center bg-white p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:border-[#5a7566] hover:shadow-md transition">
+            <div class="w-14 h-14 bg-emerald-50 rounded-full mb-2 flex items-center justify-center text-2xl">💡</div>
+            <span class="text-xs font-bold text-gray-700">Lampu Baca LED</span>
+        </div>
+    </div>
+</section>
+
+   <!-- KATALOG PRODUK -->
+<section id="produk-section" class="container mx-auto px-4 pt-16 scroll-mt-20">
+    <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-gray-900">🌿 Perlengkapan Kuliah Esensial 🌿</h2>
+        <p class="text-xs text-gray-400 mt-1">Siapkan hari-harimu di kampus dengan perlengkapan estetis & berkualitas</p>
+    </div>
+
+<div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        
+        <!-- Produk 1 -->
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=200" alt="Produk" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Tas Laptop Sleeve Waterproof</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp75.000</span>
+        <button onclick="addToCart('Tas Laptop', 75000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<!-- Produk 2 -->
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=200" alt="Produk" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Tumbler Minimalis 500ml</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp55.000</span>
+        <button onclick="addToCart('Tumbler', 55000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<!-- Produk 3 -->
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1512314885357-1249b6e2d93e?auto=format&fit=crop&q=80&w=200" alt="Produk" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Sticky Notes Transparan</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp25.000</span>
+        <button onclick="addToCart('Sticky Notes', 25000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<!-- Produk 4 -->
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1593642634367-d981316b0485?auto=format&fit=crop&q=80&w=200" alt="Produk" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Cooling Pad Laptop</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp89.000</span>
+        <button onclick="addToCart('Cooling Pad', 89000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<!-- Produk 5 -->
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1610945415268-5517f8a73562?auto=format&fit=crop&q=80&w=200" alt="Produk" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Kabel Data Fast Charging</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp65.000</span>
+        <button onclick="addToCart('Kabel Data', 65000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1594736791338-b76548366914?auto=format&fit=crop&q=80&w=200" alt="Lampu Baca" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Lampu Baca LED Meja</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp120.000</span>
+        <button onclick="addToCart('Lampu Baca', 120000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1606248402914-77e8a937a346?auto=format&fit=crop&q=80&w=200" alt="Desk Mat" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Desk Mat Anti Slip</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp45.000</span>
+        <button onclick="addToCart('Desk Mat', 45000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1542393545-10f5cde6c810?auto=format&fit=crop&q=80&w=200" alt="Pouch" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Pouch Organizer Serbaguna</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp35.000</span>
+        <button onclick="addToCart('Pouch', 35000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=200" alt="Kipas" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Kipas Angin Portable</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp50.000</span>
+        <button onclick="addToCart('Kipas Portable', 50000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=200" alt="Cooling Pad" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Laptop Cooling Pad</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp95.000</span>
+        <button onclick="addToCart('Cooling Pad', 95000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1594736791338-b76548366914?auto=format&fit=crop&q=80&w=200" alt="Lampu Baca" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Lampu Baca LED Meja</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp120.000</span>
+        <button onclick="addToCart('Lampu Baca', 120000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1606248402914-77e8a937a346?auto=format&fit=crop&q=80&w=200" alt="Desk Mat" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Desk Mat Anti Slip</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp45.000</span>
+        <button onclick="addToCart('Desk Mat', 45000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1542393545-10f5cde6c810?auto=format&fit=crop&q=80&w=200" alt="Pouch" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Pouch Organizer Serbaguna</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp35.000</span>
+        <button onclick="addToCart('Pouch', 35000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=200" alt="Kipas" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Kipas Angin Portable</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp50.000</span>
+        <button onclick="addToCart('Kipas Portable', 50000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=200" alt="Cooling Pad" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Laptop Cooling Pad</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp95.000</span>
+        <button onclick="addToCart('Cooling Pad', 95000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1594736791338-b76548366914?auto=format&fit=crop&q=80&w=200" alt="Lampu Baca" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Lampu Baca LED Meja</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp120.000</span>
+        <button onclick="addToCart('Lampu Baca', 120000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1606248402914-77e8a937a346?auto=format&fit=crop&q=80&w=200" alt="Desk Mat" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Desk Mat Anti Slip</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp45.000</span>
+        <button onclick="addToCart('Desk Mat', 45000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1542393545-10f5cde6c810?auto=format&fit=crop&q=80&w=200" alt="Pouch" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Pouch Organizer Serbaguna</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp35.000</span>
+        <button onclick="addToCart('Pouch', 35000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=200" alt="Kipas" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Kipas Angin Portable</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp50.000</span>
+        <button onclick="addToCart('Kipas Portable', 50000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=200" alt="Cooling Pad" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Laptop Cooling Pad</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp95.000</span>
+        <button onclick="addToCart('Cooling Pad', 95000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1594736791338-b76548366914?auto=format&fit=crop&q=80&w=200" alt="Lampu Baca" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Lampu Baca LED Meja</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp120.000</span>
+        <button onclick="addToCart('Lampu Baca', 120000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1606248402914-77e8a937a346?auto=format&fit=crop&q=80&w=200" alt="Desk Mat" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Desk Mat Anti Slip</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp45.000</span>
+        <button onclick="addToCart('Desk Mat', 45000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1542393545-10f5cde6c810?auto=format&fit=crop&q=80&w=200" alt="Pouch" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Pouch Organizer Serbaguna</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp35.000</span>
+        <button onclick="addToCart('Pouch', 35000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=200" alt="Kipas" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Kipas Angin Portable</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp50.000</span>
+        <button onclick="addToCart('Kipas Portable', 50000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=200" alt="Cooling Pad" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Laptop Cooling Pad</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp95.000</span>
+        <button onclick="addToCart('Cooling Pad', 95000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1594736791338-b76548366914?auto=format&fit=crop&q=80&w=200" alt="Lampu Baca" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Lampu Baca LED Meja</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp120.000</span>
+        <button onclick="addToCart('Lampu Baca', 120000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1606248402914-77e8a937a346?auto=format&fit=crop&q=80&w=200" alt="Desk Mat" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Desk Mat Anti Slip</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp45.000</span>
+        <button onclick="addToCart('Desk Mat', 45000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1542393545-10f5cde6c810?auto=format&fit=crop&q=80&w=200" alt="Pouch" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Pouch Organizer Serbaguna</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp35.000</span>
+        <button onclick="addToCart('Pouch', 35000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=200" alt="Kipas" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Kipas Angin Portable</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp50.000</span>
+        <button onclick="addToCart('Kipas Portable', 50000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition w-full">
+    <div class="w-full h-40 bg-green-50 rounded-xl mb-3 overflow-hidden flex items-center justify-center">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=200" alt="Cooling Pad" class="object-cover h-32">
+    </div>
+    <div class="flex-grow">
+        <h3 class="text-xs font-bold text-gray-800 line-clamp-2 h-8">Laptop Cooling Pad</h3>
+        <span class="text-sm font-extrabold text-gray-900 block mt-2">Rp95.000</span>
+        <button onclick="addToCart('Cooling Pad', 95000)" class="w-full mt-3 bg-green-50 text-emerald-700 text-xs font-bold py-2.5 rounded-xl hover:bg-emerald-600 hover:text-white transition">Tambah</button>
+    </div>
+</div>
+    </div>
+</section>
+
+<!-- SECTION CARA PEMBAYARAN -->
+<section id="pembayaran-section" class="container mx-auto px-4 pt-16 scroll-mt-20">
+    <div class="bg-white border border-emerald-100 rounded-3xl p-6 md:p-10 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-credit-card text-[#5a7566]"></i> Panduan Cara Pembayaran
+            </h2>
+            <p class="text-xs text-gray-400 mt-1">Sistem order di Sovie Campus Essentials sangat mudah dan aman menggunakan integrasi WhatsApp Checkout</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+            <!-- Step 1 -->
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-50 text-center relative">
+                <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#5a7566] text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">1</span>
+                <div class="text-3xl mb-2 mt-2">🛒</div>
+                <h4 class="font-bold text-sm text-gray-800 mb-1">Pilih Produk</h4>
+                <p class="text-[11px] text-gray-500">Klik tombol <b>"Keranjang"</b> di produk yang kamu taksir.</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-50 text-center relative">
+                <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#5a7566] text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">2</span>
+                <div class="text-3xl mb-2 mt-2">📝</div>
+                <h4 class="font-bold text-sm text-gray-800 mb-1">Isi Data Kirim</h4>
+                <p class="text-[11px] text-gray-500">Buka ikon bag di kanan atas, isi <b>Nama & Alamat Penerima</b>.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-50 text-center relative">
+                <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#5a7566] text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">3</span>
+                <div class="text-3xl mb-2 mt-2">💬</div>
+                <h4 class="font-bold text-sm text-gray-800 mb-1">Kirim WhatsApp</h4>
+                <p class="text-[11px] text-gray-500">Klik checkout, pesanan akan terkirim otomatis ke WhatsApp kami.</p>
+            </div>
+            <!-- Step 4 -->
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-50 text-center relative">
+                <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#5a7566] text-white font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center">4</span>
+                <div class="text-3xl mb-2 mt-2">🏧</div>
+                <h4 class="font-bold text-sm text-gray-800 mb-1">Transfer & Kirim</h4>
+                <p class="text-[11px] text-gray-500">Admin kami akan memberi info total + nomor rekening resmi tujuan.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-dashed border-emerald-100 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-[#5a7566] text-lg shrink-0">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <p class="text-xs text-gray-500 leading-relaxed max-w-xl">
+                    <b>Menerima Pembayaran:</b> COD(bayar di tempat),Transfer Bank, E-Wallet,kartu Kredit/Debit dan QRIS Instant. Kamu bisa melihat info nomor akun tujuan dengan klik tombol detail di samping.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+                <!-- TOMBOL UTAMA UNTUK MELIHAT REKENING (BARU) -->
+                <button onclick="openPaymentModal()" class="bg-[#5a7566] hover:bg-[#4a6355] text-white font-bold text-xs px-5 py-3 rounded-xl flex items-center gap-2 shadow-md transition shrink-0">
+                    <i class="fa-solid fa-wallet"></i> Lihat No. Rekening & QRIS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION TENTANG KAMI -->
+<section id="tentang-section" class="container mx-auto px-4 pt-16 scroll-mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-gradient-to-br from-white to-emerald-50/40 p-6 md:p-10 rounded-3xl border border-emerald-100/60 shadow-sm">
+        <div class="space-y-4">
+            <span class="text-xs font-bold text-[#5a7566] tracking-wider uppercase bg-emerald-50 px-3 py-1.5 rounded-full inline-block">🌿 Mengenal Sovie Campus</span>
+            <h2 class="text-2xl font-bold text-gray-900 leading-tight">Mendukung Perjalanan Akademikmu dengan Perlengkapan Terbaik</h2>
+            <p class="text-xs text-gray-500 leading-relaxed">
+                Sovie Campus Essentials hadir dengan misi sederhana: mempermudah mahasiswa mendapatkan perlengkapan belajar yang fungsional sekaligus estetis. Kami percaya bahwa lingkungan belajar yang rapi dan alat tulis yang nyaman adalah kunci untuk meningkatkan produktivitas harianmu di kampus.
+            </p>
+            <p class="text-xs text-gray-500 leading-relaxed">
+                Setiap produk yang kami sediakan telah melalui proses kurasi yang ketat. Kami memastikan seluruh barang memiliki <b>kualitas premium</b>, desain yang *timeless*, dan pastinya siap menunjang kegiatan kuliahmu dari awal masuk hingga kelulusan nanti.
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-2 text-center">
+                <div class="p-3 bg-white rounded-xl border border-emerald-100">
+                    <span class="block text-lg font-bold text-[#5a7566]">100%</span>
+                    <span class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">Quality</span>
+                </div>
+                <div class="p-3 bg-white rounded-xl border border-emerald-100">
+                    <span class="block text-lg font-bold text-[#5a7566]">ESTETIK</span>
+                    <span class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">Design</span>
+                </div>
+                <div class="p-3 bg-white rounded-xl border border-emerald-100">
+                    <span class="block text-lg font-bold text-[#5a7566]">24/7</span>
+                    <span class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">Support</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex justify-center relative">
+            <div class="w-full max-w-sm rounded-2xl overflow-hidden shadow-lg border border-white">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=500" alt="Tentang Sovie Campus" class="object-cover w-full h-64 md:h-80 hover:scale-102 transition duration-500">
+            </div>
+            <div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-xl border shadow-md flex items-center space-x-3 max-w-[200px]">
+                <span class="text-2xl">🌿</span>
+                <p class="text-[10px] font-bold text-gray-700 leading-tight">"Mulai kuliah lebih semangat dengan koleksi perlengkapan dari Sovie!"</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- PROMO & NEWSLETTER -->
+<section class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Card Diskon -->
+    <div class="bg-gradient-to-r from-emerald-100 to-emerald-200 rounded-3xl p-6 flex items-center justify-between relative overflow-hidden">
+        <div class="space-y-4 z-10 max-w-[60%]">
+            <h3 class="text-xl font-extrabold text-gray-900">Diskon Spesial Untuk Kamu!</h3>
+            <p class="text-xs text-gray-700">Dapatkan diskon hingga 50% untuk perlengkapan kuliah pilihan!</p>
+            <a href="#produk-section" class="inline-block bg-[#5a7566] text-white text-xs font-bold px-4 py-2.5 rounded-full hover:bg-[#4a6355] shadow-sm transition">
+                <i class="fa-solid fa-bag-shopping mr-1"></i> Belanja Sekarang
+            </a>
+        </div>
+        <div class="w-16 h-16 bg-emerald-300 rounded-full flex items-center justify-center text-xs font-black text-gray-900 transform rotate-12 absolute right-24 top-6 border-2 border-white shadow-md">
+            50% OFF
+        </div>
+        <span class="text-7xl absolute right-4 bottom-4">🌿</span>
+    </div>
+
+    <!-- Card Newsletter -->
+    <div class="bg-green-50 rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden border border-emerald-100">
+        <div class="space-y-2 max-w-[70%]">
+            <h3 class="text-xl font-extrabold text-gray-900">Subscribe & Dapatkan Promo!</h3>
+            <p class="text-xs text-gray-600">Berlangganan newsletter dan dapatkan info produk baru serta promo menarik setiap minggu.</p>
+        </div>
+        <div class="mt-4 flex gap-2 w-full max-w-sm z-10">
+            <input type="email" placeholder="Masukkan email kamu..." class="text-xs bg-white border border-emerald-200 rounded-full px-4 py-2.5 flex-1 focus:outline-none focus:border-[#5a7566]">
+            <button class="bg-[#5a7566] text-white text-xs font-bold px-4 py-2.5 rounded-full hover:bg-[#4a6355] flex items-center gap-1 shrink-0 transition">
+                <i class="fa-solid fa-paper-plane"></i> Subscribe
+            </button>
+        </div>
+        <span class="text-7xl absolute right-4 bottom-4 opacity-80">📖</span>
+    </div>
+</section>
+
+    <!-- FOOTER -->
+<footer class="bg-emerald-50 pt-12 pb-6 border-t border-emerald-100">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm text-gray-600 mb-8">
+        <div class="space-y-4">
+            <span class="text-xl font-bold text-[#5a7566] tracking-wide">Sovie<span class="text-[10px] block font-normal tracking-widest text-gray-400">CAMPUS ESSENTIALS</span></span>
+            <p class="text-xs text-gray-500 leading-relaxed">Toko perlengkapan kuliah terpercaya dengan produk pilihan, desain estetik, dan pelayanan terbaik untuk menunjang prestasimu. 🌿</p>
+            <div class="flex space-x-3 text-gray-400">
+                <a href="#" class="hover:text-[#5a7566]"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-[#5a7566]"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="hover:text-[#5a7566]"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="hover:text-[#5a7566]"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-gray-900 mb-3 text-xs tracking-wider uppercase">Informasi</h4>
+            <ul class="space-y-2 text-xs">
+                <li><a href="#tentang-section" class="hover:text-[#5a7566]">Tentang Kami</a></li>
+                <li><a href="#pembayaran-section" class="hover:text-[#5a7566]">Cara Belanja</a></li>
+                <li><a href="#pembayaran-section" class="hover:text-[#5a7566]">Pembayaran</a></li>
+                <li><a href="#" class="hover:text-[#5a7566]">Pengiriman</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="font-bold text-gray-900 mb-3 text-xs tracking-wider uppercase">Bantuan</h4>
+            <ul class="space-y-2 text-xs">
+                <li><a href="#" class="hover:text-[#5a7566]">FAQ</a></li>
+                <li><a href="#" class="hover:text-[#5a7566]">Return & Refund</a></li>
+                <li><a href="#" class="hover:text-[#5a7566]">Hubungi Kami</a></li>
+            </ul>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <h4 class="font-bold text-gray-900 mb-3 text-xs tracking-wider uppercase">Metode Pembayaran</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-mono font-bold text-gray-400">
+                    <button onclick="openPaymentModal()" class="bg-white border border-gray-200 px-2 py-1 rounded hover:border-[#5a7566] transition">BCA</button>
+                    <button onclick="openPaymentModal()" class="bg-white border border-gray-200 px-2 py-1 rounded hover:border-[#5a7566] transition">DANA</button>
+                    <button onclick="openPaymentModal()" class="bg-white border border-gray-200 px-2 py-1 rounded hover:border-[#5a7566] transition text-[#5a7566]">QRIS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-t border-emerald-100 pt-4 text-center text-[11px] text-gray-400">
+        © 2026 Sovie Campus Essentials. All Rights Reserved.
+    </div>
+</footer>
+
+    <!-- SIDE DRAWER KERANJANG BELANJA -->
+    <div id="cart-drawer" class="fixed top-0 right-0 w-full md:w-96 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 border-b flex justify-between items-center bg-pink-50">
+            <h3 class="font-bold text-gray-900 flex items-center gap-2"><i class="fa-solid fa-basket-shopping text-[#ff4d7e]"></i> Keranjang Belanja</h3>
+            <button onclick="toggleCartDrawer()" class="text-gray-500 hover:text-gray-800 text-lg"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div id="cart-items-container" class="p-4 flex-1 overflow-y-auto space-y-4">
+            <p class="text-center text-xs text-gray-400 py-8">Keranjang belanja kosong.</p>
+        </div>
+
+        <div class="p-4 border-t bg-gray-50 space-y-3">
+            <div>
+                <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Nama Penerima</label>
+                <input id="checkout-name" type="text" placeholder="Contoh: Amanda" class="w-full text-xs p-2 border border-gray-200 rounded focus:outline-none focus:border-pink-300">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Alamat Lengkap Kirim</label>
+                <textarea id="checkout-address" placeholder="Nama Jalan, No. Rumah, Kecamatan, Kota" class="w-full text-xs p-2 border border-gray-200 rounded h-16 focus:outline-none focus:border-pink-300"></textarea>
+            </div>
+            <div class="flex justify-between items-center pt-2">
+                <span class="text-sm font-bold text-gray-800">Total Pembayaran:</span>
+                <span id="cart-total" class="text-base font-extrabold text-[#ff4d7e]">Rp0</span>
+            </div>
+            <button onclick="sendToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white text-sm font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan via WhatsApp
+            </button>
+        </div>
+<!-- METODE PEMBAYARAN -->
+<div>
+    <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Pilih Metode Pembayaran</label>
+    <select id="payment-method" class="w-full text-xs p-2 border border-emerald-100 rounded-xl bg-white focus:outline-none focus:border-[#5a7566]">
+        <optgroup label="E-Wallet">
+            <option value="ShopeePay">💳 ShopeePay</option>
+            <option value="E-Wallet DANA">💳 DANA</option>
+            <option value="QRIS">📱 QRIS (All Payments)</option>
+        </optgroup>
+        <optgroup label="Transfer Bank">
+            <option value="Transfer Bank BCA">🏦 Bank BCA</option>
+            <option value="Transfer Bank Mandiri">🏦 Bank Mandiri</option>
+            <option value="Transfer Bank BNI">🏦 Bank BNI</option>
+            <option value="Transfer Bank BRI">🏦 Bank BRI</option>
+        </optgroup>
+        <optgroup label="Kartu & Lainnya">
+            <option value="Kartu Debit/Kredit">💳 Kartu Debit / Kredit</option>
+            <option value="COD (Bayar di Tempat)">🚚 COD (Bayar di Tempat)</option>
+        </optgroup>
+    </select>
+</div>
+    </div>
+
+    <!-- MODAL POP-UP DETAIL REKENING & QRIS (BARU) -->
+<div id="payment-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border animate-fade-in">
+        <div class="p-4 bg-emerald-50 border-b border-emerald-100 flex justify-between items-center">
+            <h3 class="font-bold text-gray-900 flex items-center gap-2 text-sm">
+                <i class="fa-solid fa-wallet text-[#5a7566]"></i> Akun Pembayaran Sovie
+            </h3>
+            <button onclick="closePaymentModal()" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        
+        <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+            <!-- Akun E-Wallet -->
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="bg-[#5a7566] text-white text-[10px] font-extrabold px-2 py-0.5 rounded">E-WALLET DANA</span>
+                    <h4 class="text-sm font-extrabold text-gray-800 tracking-wide">0838-2903-1607</h4>
+                    <p class="text-xs text-gray-500">a.n. Sumiati </p>
+                </div>
+                <span class="text-3xl">📱</span>
+            </div>
+
+            <!-- Akun Bank -->
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="bg-[#5a7566] text-white text-[10px] font-extrabold px-2 py-0.5 rounded">BANK BNI</span>
+                    <h4 class="text-sm font-extrabold text-gray-800 tracking-wide">1980211565</h4>
+                    <p class="text-xs text-gray-500">a.n. Novi Nur Fadilah</p>
+                </div>
+                <span class="text-2xl font-black text-[#5a7566] italic">BNI</span>
+            </div>
+
+            <!-- Simulasi QRIS -->
+            <div class="text-center space-y-2 border-t pt-4">
+                <span class="bg-[#5a7566] text-white text-[10px] font-extrabold px-2 py-0.5 rounded inline-block">QRIS INSTANT PAYMENT</span>
+                <p class="text-[11px] text-gray-400">Scan menggunakan M-Banking atau E-Wallet pilihanmu</p>
+                
+                <div class="w-44 h-44 bg-white border-2 border-emerald-100 mx-auto p-2 rounded-xl flex flex-col justify-between items-center shadow-inner relative">
+                    <div class="text-[10px] font-bold tracking-widest text-[#5a7566] border-b border-emerald-100 w-full pb-0.5">QRIS</div>
+                    <div class="w-32 h-32 bg-gray-100 border border-dashed border-gray-300 rounded flex flex-col items-center justify-center text-gray-400">
+                        <i class="fa-solid fa-qrcode text-5xl text-[#5a7566] mb-1"></i>
+                        <span class="text-[8px] font-mono">SAMPLE QR</span>
+                    </div>
+                    <div class="text-[8px] text-gray-400 font-medium">Sovie Campus Essentials</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 bg-gray-50 border-t flex justify-end">
+            <button onclick="closePaymentModal()" class="bg-[#5a7566] hover:bg-[#4a6355] text-white text-xs font-bold px-4 py-2 rounded-lg transition">Tutup</button>
+        </div>
+    </div>
+</div>
+
+    <!-- LOGIKA JAVASCRIPT -->
+    <script>
+        const WHATSAPP_NUMBER = "083829031607"; 
+        let cart = [];
+
+        // FUNGSI MODAL DIALOG PEMBAYARAN
+        function openPaymentModal() {
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        }
+
+        function searchProduct() {
+            const input = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.getElementsByClassName('product-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const productName = cards[i].querySelector('.product-name').innerText.toLowerCase();
+                if (productName.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        function filterByCategory(keyword) {
+            const cards = document.getElementsByClassName('product-card');
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = keyword;
+
+            for (let i = 0; i < cards.length; i++) {
+                const productName = cards[i].querySelector('.product-name').innerText.toLowerCase();
+                if (productName.includes(keyword.toLowerCase())) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+            document.getElementById('produk-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            updateCartUI();
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+
+        function updateQuantity(name, change) {
+            const item = cart.find(item => item.name === name);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.name !== name);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('cart-count');
+            const totalDisplay = document.getElementById('cart-total');
+            
+            let totalItems = 0;
+            let totalPrice = 0;
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-xs text-gray-400 py-8">Keranjang belanja kosong.</p>';
+            } else {
+                cart.forEach(item => {
+                    totalItems += item.quantity;
+                    totalPrice += (item.price * item.quantity);
+
+                    container.innerHTML += `
+                        <div class="flex items-center justify-between border-b pb-3 border-gray-100">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-800">${item.name}</h4>
+                                <span class="text-xs text-[#5a7566] font-semibold">Rp${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="updateQuantity('${item.name}', -1)" class="w-6 h-6 border rounded bg-gray-50 text-xs font-bold">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.name}', 1)" class="w-6 h-6 border rounded bg-gray-50 text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            countBadge.innerText = totalItems;
+            totalDisplay.innerText = `Rp${totalPrice.toLocaleString('id-ID')}`;
+        }
+
+        function sendToWhatsApp() {
+    const name = document.getElementById('checkout-name').value.trim();
+    const address = document.getElementById('checkout-address').value.trim();
+    const paymentMethod = document.getElementById('payment-method').value;
+
+    if (cart.length === 0) {
+        alert('Keranjang belanja Anda masih kosong!');
+        return;
+    }
+    if (!name || !address) {
+        alert('Silakan isi Nama dan Alamat lengkap pengiriman terlebih dahulu!');
+        return;
+    }
+
+    let textOrder = `*Halo Sovie Campus Essentials, Saya ingin memesan produk berikut:* \n\n`;
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        textOrder += `${index + 1}. *${item.name}* (x${item.quantity}) - Rp${(item.price * item.quantity).toLocaleString('id-ID')}\n`;
+        total += (item.price * item.quantity);
+    });
+
+    textOrder += `\n-----------------------------\n`;
+    textOrder += `*Total Pembayaran:* Rp${total.toLocaleString('id-ID')}\n`;
+    textOrder += `*Metode Pembayaran:* ${paymentMethod}\n\n`; 
+    textOrder += `*Detail Pengiriman:* \n`;
+    textOrder += `👤 *Nama Penerima:* ${name}\n`;
+    textOrder += `📍 *Alamat Lengkap:* ${address}\n\n`;
+    textOrder += `Mohon konfirmasi pesanan saya ya min. Terima kasih!`;
+
+    const urlEncodedText = encodeURIComponent(textOrder);
+    const waUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${urlEncodedText}`;
+
+    window.open(waUrl, '_blank');
+}
+    </script>
+</body>
+</html>
+
+<!-- SECTION BANTUAN (FAQ, RETURN, HUBUNGI KAMI) -->
+<section id="bantuan-section" class="container mx-auto px-4 pt-16 scroll-mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        
+        <!-- KIRI: FAQ & RETURN PADA AKORDION -->
+        <div class="space-y-6">
+            <div>
+                <span class="text-xs font-bold text-[#5a7566] tracking-wider uppercase bg-emerald-50 px-3 py-1.5 rounded-full inline-block mb-2">💬 Pertanyaan Umum</span>
+                <h2 class="text-2xl font-bold text-gray-900">FAQ & Kebijakan Toko</h2>
+                <p class="text-xs text-gray-400 mt-1">Ketuk pada pertanyaan untuk melihat jawaban lengkap.</p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- FAQ 1 -->
+                <div class="border border-emerald-100 rounded-2xl bg-white overflow-hidden">
+                    <button onclick="toggleAccordion('faq-1')" class="w-full text-left p-4 flex justify-between items-center hover:bg-emerald-50/30 transition">
+                        <span class="text-xs font-bold text-gray-800">Apakah produk Sovie Campus Original?</span>
+                        <i id="icon-faq-1" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-1" class="hidden p-4 pt-0 border-t border-emerald-50 text-xs text-gray-500 leading-relaxed bg-white">
+                        Tentu saja! Kami hanya menyediakan perlengkapan kuliah dengan kualitas premium yang telah terkurasi. Setiap barang yang kami jual dijamin original dan memiliki durabilitas yang baik untuk menemani masa studimu.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border border-emerald-100 rounded-2xl bg-white overflow-hidden">
+                    <button onclick="toggleAccordion('faq-2')" class="w-full text-left p-4 flex justify-between items-center hover:bg-emerald-50/30 transition">
+                        <span class="text-xs font-bold text-gray-800">Berapa lama estimasi pengiriman pesanan?</span>
+                        <i id="icon-faq-2" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-2" class="hidden p-4 pt-0 border-t border-emerald-50 text-xs text-gray-500 leading-relaxed bg-white">
+                        Pesanan akan kami proses segera setelah pembayaran terkonfirmasi. Estimasi pengiriman biasanya membutuhkan waktu 2-4 hari kerja tergantung pada wilayah tujuan pengirimanmu.
+                    </div>
+                </div>
+
+                <!-- RETURN & REFUND -->
+                <div class="border border-emerald-100 rounded-2xl bg-white overflow-hidden">
+                    <button onclick="toggleAccordion('faq-return')" class="w-full text-left p-4 flex justify-between items-center hover:bg-emerald-50/30 transition">
+                        <span class="text-xs font-bold text-[#5a7566] flex items-center gap-1.5"><i class="fa-solid fa-box-open"></i> Kebijakan Pengembalian (Return & Refund)</span>
+                        <i id="icon-faq-return" class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-return" class="hidden p-4 pt-0 border-t border-emerald-50 text-xs text-gray-500 leading-relaxed bg-white space-y-2">
+                        <p>Kami menerima retur jika produk cacat produksi atau kesalahan kirim dengan syarat:</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Wajib melampirkan <b>Video Unboxing</b> tanpa terputus/edit.</li>
+                            <li>Klaim maksimal 2x24 jam setelah status paket diterima.</li>
+                            <li>Produk dalam kondisi baru dan belum digunakan (segel belum rusak).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <div class="bg-white border border-emerald-100 rounded-3xl p-6 md:p-8 shadow-sm space-y-4">
+    <div>
+        <span class="text-xs font-bold text-[#5a7566] tracking-wider uppercase bg-emerald-50 px-3 py-1.5 rounded-full inline-block mb-2">📞 Hubungi CS</span>
+        <h2 class="text-2xl font-bold text-gray-900">Ada Pertanyaan Lain?</h2>
+        <p class="text-xs text-gray-400 mt-1">Kirim pesan atau keluhan Anda langsung ke admin operasional kami.</p>
+    </div>
+
+    <div class="space-y-3">
+        <div>
+            <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Nama Lengkap</label>
+            <input id="contact-name" type="text" placeholder="Masukkan nama Anda..." class="w-full text-xs p-3 border border-emerald-100 rounded-xl focus:outline-none focus:border-[#74c69d] bg-emerald-50/20">
+        </div>
+        <div>
+            <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Subjek / Keperluan</label>
+            <select id="contact-subject" class="w-full text-xs p-3 border border-emerald-100 rounded-xl focus:outline-none focus:border-[#74c69d] bg-emerald-50/20">
+                <option value="Tanya Stok / Produk">Tanya Stok / Produk</option>
+                <option value="Kendala Pengiriman">Kendala Pengiriman / Resi</option>
+                <option value="Klaim Retur (Return)">Klaim Retur (Return & Refund)</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Detail Pesan</label>
+            <textarea id="contact-message" placeholder="Tuliskan detail pertanyaan atau kendala Anda di sini..." class="w-full text-xs p-3 border border-emerald-100 rounded-xl h-24 focus:outline-none focus:border-[#74c69d] bg-emerald-50/20"></textarea>
+        </div>
+
+        <button onclick="sendContactToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition shadow-md shadow-emerald-100">
+            <i class="fa-brands fa-whatsapp text-base"></i> Kirim Pesan ke WhatsApp
+        </button>
+    </div>
+</div>
+
+   <!-- KARTU: ALAMAT TOKO FISIK SOVIE CAMPUS -->
+<div class="bg-white border border-emerald-100 p-6 rounded-3xl flex flex-col justify-between shadow-sm hover:shadow-md transition">
+    <div class="space-y-3">
+        <!-- Ikon Hijau Sage -->
+        <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-[#5a7566] text-xl shadow-sm">
+            <i class="fa-solid fa-store"></i>
+        </div>
+        <div>
+            <h3 class="font-extrabold text-base text-gray-900">Sovie Campus Essentials</h3>
+            
+            <!-- ALAMAT RESMI PERBAIKAN -->
+            <p class="text-[11px] text-gray-500 mt-1 leading-relaxed">
+                Jl. Haji Yasin VII Desa Sukabungah Kecamatan Sukajadi Kota Bandung, Jawa Barat
+            </p>
+            
+            <p class="text-[10px] text-gray-400 mt-1">
+                <i class="fa-regular fa-clock"></i> Jam Operasional: 08.00 - 20.00 WIB
+            </p>
+        </div>
+    </div>
+</div>
+                    
+                    <!-- PETA GOOGLE MAPS (JL. HAJI YASIN VII) -->
+<div class="w-full h-28 rounded-xl border border-emerald-100 overflow-hidden shadow-inner">
+    <!-- Peta disinkronkan ke area Jl. Haji Yasin VII, Bandung -->
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.957722744837!2d107.592189!3d-6.896263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e65840d2165b%3A0x868b4ef223f1bd0c!2sJl.%20Haji%20Yasin%20VII%2C%20Sukabungah%2C%20Sukajadi%2C%20Bandung%20City!5e0!3m2!1sid!2sid!4v1710000000000!5md" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+                
+                <!-- TOMBOL NAVIGASI MAPS -->
+<a href="https://www.google.com/maps/search/?api=1&query=Jalan+Haji+Yasin+7+No.456+Sukabungah+Sukajadi+Bandung" target="_blank" class="w-full mt-4 bg-[#5a7566] hover:bg-[#4a6355] text-white text-center font-bold text-xs py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-emerald-100">
+    <i class="fa-solid fa-map-location-dot"></i> Buka Petunjuk Arah (Maps)
+</a>
+            <!-- KARTU: SOSIAL MEDIA & KONTAK LUVIE BEAUTY -->
+<div class="bg-white border border-pink-100 p-6 rounded-3xl flex flex-col justify-between shadow-sm hover:shadow-md transition">
+    <div class="space-y-4">
+        <!-- Icon Header -->
+        <div class="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center text-pink-500 text-xl shadow-sm">
+            <i class="fa-solid fa-hashtag"></i>
+        </div>
+        
+        <div>
+            <h3 class="font-extrabold text-base text-gray-900">Media Sosial & Kontak</h3>
+            <p class="text-[11px] text-gray-400 mt-0.5">Terhubung dengan kami secara online untuk update terbaru</p>
+        </div>
+        
+        <!-- DAFTAR LINK SOSMED & EMAIL -->
+        <div class="space-y-3">
+            
+            <!-- INSTAGRAM -->
+            <a href="https://instagram.com/luviebeauty.id" target="_blank" class="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-purple-50 to-pink-50 hover:from-purple-100 hover:to-pink-100 transition group">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl bg-gradient-to-tr from-yellow-500 via-red-500 to-purple-600 bg-clip-text text-transparent">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">Instagram</p>
+                        <p class="text-[10px] text-gray-500">@luviebeauty.id</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-gray-400 group-hover:translate-x-1 transition"></i>
+            </a>
+
+            <!-- TIKTOK -->
+            <a href="https://tiktok.com/@luviebeauty.id" target="_blank" class="flex items-center justify-between p-3 rounded-2xl bg-gray-50 hover:bg-gray-100 transition group">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl text-black">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </span>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">TikTok</p>
+                        <p class="text-[10px] text-gray-500">@luviebeauty.id</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-gray-400 group-hover:translate-x-1 transition"></i>
+            </a>
+
+            <!-- EMAIL -->
+            <a href="mailto:halo@luviebeauty.com" class="flex items-center justify-between p-3 rounded-2xl bg-orange-50/50 hover:bg-orange-50 transition group">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl text-orange-500">
+                        <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">Email Resmi</p>
+                        <p class="text-[10px] text-gray-500">halo@luviebeauty.com</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-xs text-gray-400 group-hover:translate-x-1 transition"></i>
+            </a>
+
+        </div>
+    </div>
+    
+    <!-- FOOTER KARTU (OPSIONAL) -->
+    <p class="text-[9px] text-gray-400 text-center mt-5 italic">
+        *Kami biasanya membalas email dalam waktu 1x24 jam.
+    </p>
+</div>
+
+
+    <!-- JAVASCRIPT TAMBAHAN (Sematkan di dalam tag <script> utama Anda) -->
+    <script>
+        // Fungsi Buka-Tutup Akordion FAQ & Return
+        function toggleAccordion(id) {
+            const element = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                element.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Fungsi Kirim Pesan Form Hubungi Kami ke WhatsApp
+        function sendContactToWhatsApp() {
+            const name = document.getElementById('contact-name').value.trim();
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value.trim();
+            const WA_NUMBER = "6281234567890"; // Ganti dengan nomor WhatsApp toko Anda
+
+            if (!name || !message) {
+                alert('Silakan isi Nama dan Detail Pesan Anda terlebih dahulu!');
+                return;
+            }
+
+            let textChat = `*Pesan Masuk dari Halaman Hubungi Kami* \n\n`;
+            textChat += `👤 *Nama:* ${name}\n`;
+            textChat += `📌 *Subjek:* ${subject}\n\n`;
+            textChat += `💬 *Isi Pesan:* \n"${message}"\n\n`;
+            textChat += `Mohon dibantu responnya ya min. Terima kasih!`;
+
+            const encodedText = encodeURIComponent(textChat);
+            window.open(`https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodedText}`, '_blank');
+        }
+    </script>
